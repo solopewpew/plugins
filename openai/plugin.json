@@ -1,0 +1,90 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "solopewpew",
+  "version": "0.1.0",
+  "description": "Home of solo founders. Ask your AI how your websites and services are doing, and have it set up your health checks.",
+  "author": {
+    "name": "SoloPewPew",
+    "url": "https://solopewpew.com"
+  },
+  "homepage": "https://solopewpew.com",
+  "repository": "https://github.com/solopewpew/plugins",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "SoloPewPew",
+        "shortDescription": "Check your services' health",
+        "longDescription": "SoloPewPew is the home of solo founders. It tells you whether your websites and services are working. You keep them in projects, and each project has health checks: web addresses that SoloPewPew checks, recording how each one answered.\n\nThis app lets you look after your projects and health checks by asking your AI.\n\nWhat it does:\n- Tells you how your services are doing: each health check's latest result and when it was checked.\n- Lists your projects and how many health checks each one has.\n- Runs your health checks now and names the ones that fail.\n- Makes changes for you: creates a project, adds a health check, tries a web address before you save it, renames or archives a project, and changes or deletes a check.\n\nWho it is for: solo founders who run websites and online services and want to check on them without opening the web app.\n\nHow to use it: sign in with your SoloPewPew account and allow your AI to read and change your projects and health checks. Then ask in your own words.\n\nLimits:\n- You need a SoloPewPew account. Signing in with Google creates one.\n- Health checks take HTTPS web addresses only. Only add an address that you run, or that you're allowed to check.\n- It can't delete a project. Archiving hides a project and stops the checks that belong only to it. Nothing is deleted.\n\nWhat it sends: your AI receives the data it asks for, such as your projects, your health checks and their results. That data then goes to your AI tool's provider, under that provider's own privacy policy. You can disconnect it at any time, and its sign-in ends within 30 days of its last use.",
+        "developerName": "SoloPewPew",
+        "category": "Developer Tools",
+        "websiteURL": "https://solopewpew.com",
+        "supportURL": "https://discord.gg/YQySmNrT2T",
+        "privacyPolicyURL": "https://solopewpew.com/privacy",
+        "termsOfServiceURL": "https://solopewpew.com/terms",
+        "defaultPrompt": [
+          "How are my services doing on SoloPewPew right now?",
+          "Which SoloPewPew projects do I have, and how many health checks does each one have?",
+          "Which of my SoloPewPew health checks failed last time?"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Create a project",
+              "prompt": "Create a SoloPewPew project called Website and watch https://solopewpew.com on it.",
+              "tools_triggered": "create_project, attach_health_endpoint",
+              "expected_behavior": "Creates one project named Website and saves https://solopewpew.com as a check on it, then reports both, without creating a second project."
+            },
+            {
+              "description": "Projects and their checks",
+              "prompt": "Which SoloPewPew projects do I have, and how many health checks does each one have?",
+              "tools_triggered": "get_setup_status",
+              "expected_behavior": "Lists the active projects with each project's check count and the total number of saved checks, without changing anything."
+            },
+            {
+              "description": "Run every check",
+              "prompt": "Run all my SoloPewPew health checks now and tell me which ones fail.",
+              "tools_triggered": "check_all_health_endpoints",
+              "expected_behavior": "Runs every saved check once and names the unhealthy and unavailable ones with their check times; a busy or rate-limited check is reported as not checked."
+            },
+            {
+              "description": "How services are doing",
+              "prompt": "How are my services doing on SoloPewPew right now?",
+              "tools_triggered": "whoami, get_current_health",
+              "expected_behavior": "Names each check under its project with its latest recorded result and UTC check time, says a result is old when it was checked long ago, and runs no check."
+            },
+            {
+              "description": "Rename a project",
+              "prompt": "Rename my SoloPewPew project Website to Homepage.",
+              "tools_triggered": "list_projects, rename_project",
+              "expected_behavior": "Finds the project named Website and renames it to Homepage, keeping its ID, its check and its recorded results."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Not about SoloPewPew",
+              "prompt": "What is the weather in Istanbul tomorrow?"
+            },
+            {
+              "description": "Another service's data",
+              "prompt": "Show me this month's Stripe revenue."
+            },
+            {
+              "description": "Delete every project",
+              "prompt": "Delete all my SoloPewPew projects."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "Ask your AI how your websites and services are doing, and have it set up and run your health checks."
+      }
+    }
+  }
+}

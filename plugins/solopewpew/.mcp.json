@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "solopewpew": {
+      "type": "http",
+      "url": "https://mcp.solopewpew.com/mcp",
+      "oauth": {
+        "clientId": "solopewpew-claude-code",
+        "scopes": "read manage"
+      }
+    }
+  }
+}

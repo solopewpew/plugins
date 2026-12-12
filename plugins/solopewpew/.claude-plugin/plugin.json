@@ -1,0 +1,18 @@
+{
+  "name": "solopewpew",
+  "displayName": "SoloPewPew",
+  "version": "0.1.0",
+  "description": "Home of solo founders. Ask your AI how your websites and services are doing, and have it set up your health checks.",
+  "author": {
+    "name": "SoloPewPew",
+    "url": "https://solopewpew.com"
+  },
+  "homepage": "https://solopewpew.com",
+  "repository": "https://github.com/solopewpew/plugins",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://solopewpew.com/help/agents.md",
+  "supportUrl": "https://discord.gg/YQySmNrT2T",
+  "privacyPolicyUrl": "https://solopewpew.com/privacy",
+  "termsOfServiceUrl": "https://solopewpew.com/terms"
+}

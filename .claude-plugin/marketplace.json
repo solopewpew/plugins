@@ -1,0 +1,25 @@
+{
+  "name": "solopewpew",
+  "owner": {
+    "name": "SoloPewPew",
+    "email": "contact@solopewpew.com",
+    "url": "https://solopewpew.com"
+  },
+  "description": "The SoloPewPew plugin for Claude Code.",
+  "plugins": [
+    {
+      "name": "solopewpew",
+      "displayName": "SoloPewPew",
+      "description": "Home of solo founders. Ask your AI how your websites and services are doing, and have it set up your health checks.",
+      "author": {
+        "name": "SoloPewPew",
+        "url": "https://solopewpew.com"
+      },
+      "homepage": "https://solopewpew.com",
+      "repository": "https://github.com/solopewpew/plugins",
+      "license": "MIT",
+      "category": "Developer Tools",
+      "source": "./plugins/solopewpew"
+    }
+  ]
+}
