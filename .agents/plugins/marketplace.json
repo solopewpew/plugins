@@ -1,0 +1,20 @@
+{
+  "name": "solopewpew",
+  "interface": {
+    "displayName": "SoloPewPew"
+  },
+  "plugins": [
+    {
+      "name": "solopewpew",
+      "source": {
+        "source": "local",
+        "path": "./plugins/solopewpew"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

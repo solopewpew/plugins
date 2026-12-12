@@ -1,0 +1,1283 @@
+{
+  "tools": [
+    {
+      "name": "whoami",
+      "title": "Current SoloPewPew account",
+      "description": "Use this when you need to confirm who is signed in before reading or changing anything. Returns the account ID, this connection's access (read or manage), the environment (dev or prod) and this server's address. It returns no credentials and changes nothing.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "read",
+              "manage"
+            ]
+          },
+          "environment": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "accountId",
+          "scope",
+          "environment",
+          "resource"
+        ],
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "Current SoloPewPew account",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_setup_status",
+      "title": "Project setup status",
+      "description": "Use this when the person asks how far their setup is. Returns how many active projects and saved checks they have, and each project's check count. endpointCount counts each saved check once, including checks without a project. It runs no check and changes nothing.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectCount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "endpointCount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "endpointCount": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "endpointCount"
+              ],
+              "additionalProperties": {}
+            }
+          }
+        },
+        "required": [
+          "projectCount",
+          "endpointCount",
+          "projects"
+        ],
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "Project setup status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_projects",
+      "title": "List projects",
+      "description": "Use this when you need the person's projects or a project ID. projects lists the active projects. archived lists archived ones, which are hidden everywhere else and not checked; use an archived ID only to rename or unarchive it. It changes nothing.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": {}
+            }
+          },
+          "archived": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": {}
+            }
+          }
+        },
+        "required": [
+          "projects",
+          "archived"
+        ],
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "List projects",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_health_endpoints",
+      "title": "List health checks",
+      "description": "Use this when you need the person's saved checks, their IDs or their revisions. A check linked to several projects appears under each of them with the same ID; unassigned lists checks without an active project. projectIds lists every project a check belongs to, and revision is the number an edit or delete must send. It runs no check and changes nothing; get_current_health gives their latest results.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "endpoints": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "projectId": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "projectIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "revision": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "projectId",
+                      "name",
+                      "url",
+                      "projectIds",
+                      "revision"
+                    ],
+                    "additionalProperties": {}
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "endpoints"
+              ],
+              "additionalProperties": {}
+            }
+          },
+          "unassigned": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "projectIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "url",
+                "projectIds",
+                "revision"
+              ],
+              "additionalProperties": {}
+            }
+          }
+        },
+        "required": [
+          "projects",
+          "unassigned"
+        ],
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "List health checks",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_current_health",
+      "title": "Latest health results",
+      "description": "Use this when the person asks how their services are doing. Returns each saved check's latest recorded result, healthy, unhealthy or unavailable, with its UTC check time, under each project it belongs to; unassigned lists checks without an active project. It sends no request and records nothing, so a result can be old: say when it was checked. A check with nothing recorded yet reads \"not checked yet\" with no check time. slow: true marks a healthy result that took much longer than that check's usual time, usualDurationMs; it is still healthy, and both are absent while a check has too few earlier results. Running checks now needs manage access.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "endpoints": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "health": {
+                        "type": "string",
+                        "enum": [
+                          "healthy",
+                          "unhealthy",
+                          "unavailable",
+                          "not checked yet"
+                        ]
+                      },
+                      "checkedAt": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "durationMs": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "usualDurationMs": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "slow": {
+                        "type": "boolean",
+                        "const": true
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "url",
+                      "health",
+                      "checkedAt"
+                    ],
+                    "additionalProperties": {}
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "endpoints"
+              ],
+              "additionalProperties": {}
+            }
+          },
+          "unassigned": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "health": {
+                  "type": "string",
+                  "enum": [
+                    "healthy",
+                    "unhealthy",
+                    "unavailable",
+                    "not checked yet"
+                  ]
+                },
+                "checkedAt": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "durationMs": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "usualDurationMs": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "slow": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "url",
+                "health",
+                "checkedAt"
+              ],
+              "additionalProperties": {}
+            }
+          }
+        },
+        "required": [
+          "projects",
+          "unassigned"
+        ],
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "Latest health results",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_project",
+      "title": "Create a project",
+      "description": "Use this when the person asks you to create a project and names it. Creates one project owned by the person and returns its ID. Repeating the call creates another project, so call list_projects before retrying after an uncertain answer.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The project name the person asked for, up to 200 characters."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "Create a project",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rename_project",
+      "title": "Rename a project",
+      "description": "Use this when the person asks to rename one of their projects, active or archived. Changes only its name: its ID, checks and recorded results stay. Get the project ID from list_projects.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "description": "A project ID from list_projects."
+          },
+          "name": {
+            "type": "string",
+            "description": "The project name the person asked for, up to 200 characters."
+          }
+        },
+        "required": [
+          "projectId",
+          "name"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "archived": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "archived"
+            ],
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "Rename a project",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archive_project",
+      "title": "Archive a project",
+      "description": "Use this when the person asks to archive a project. It disappears from every screen and list tool, and so does every check linked only to archived projects; those checks stop running. Nothing is deleted: its checks, links and recorded results stay, and unarchive_project brings it back as it was. Get the project ID from list_projects.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "description": "A project ID from list_projects."
+          }
+        },
+        "required": [
+          "projectId"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "archived": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "archived"
+            ],
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "Archive a project",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "unarchive_project",
+      "title": "Unarchive a project",
+      "description": "Use this when the person asks to bring back an archived project. It is shown and checked again, with its checks, links and recorded results. Get the project ID from archived in list_projects.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "description": "An archived project's ID from archived in list_projects."
+          }
+        },
+        "required": [
+          "projectId"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "archived": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "archived"
+            ],
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "Unarchive a project",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "attach_health_endpoint",
+      "title": "Add a health check",
+      "description": "Use this when the person gives you a health URL to watch on one of their projects. Saves the URL as a new check on that project, named after its host, and returns it. It sends no request. Repeating the call saves another check, so call list_health_endpoints before retrying after an uncertain answer. Get the project ID from list_projects.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "description": "A project ID from list_projects."
+          },
+          "url": {
+            "type": "string",
+            "description": "The person's own HTTPS health URL on port 443, without credentials, a query or a fragment."
+          }
+        },
+        "required": [
+          "projectId",
+          "url"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "endpoint": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "projectId": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "projectId",
+              "name",
+              "url"
+            ],
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "endpoint"
+        ],
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "Add a health check",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "verify_health_endpoint",
+      "title": "Try a health URL before saving it",
+      "description": "Use this when the person wants to try a health URL before saving it. Sends one request to the URL now and uses one of the person's checks, but saves and records nothing. name and projectIds are checked as they would be saved. duplicate.endpointId names a saved check that already has exactly this URL. When the person's checks are busy or rate limited, health is \"not checked (busy)\" or \"not checked (rate limited)\" with no check time; try again shortly.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The check's name, up to 200 characters."
+          },
+          "url": {
+            "type": "string",
+            "description": "The person's own HTTPS health URL on port 443, without credentials, a query or a fragment."
+          },
+          "projectIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Every project the check belongs to, as IDs from list_projects. An empty list leaves it without a project."
+          }
+        },
+        "required": [
+          "name",
+          "url",
+          "projectIds"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "health": {
+            "type": "string",
+            "enum": [
+              "healthy",
+              "unhealthy",
+              "unavailable",
+              "not checked (busy)",
+              "not checked (rate limited)"
+            ]
+          },
+          "checkedAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "durationMs": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "usualDurationMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "slow": {
+            "type": "boolean",
+            "const": true
+          },
+          "reused": {
+            "type": "boolean",
+            "const": true
+          },
+          "duplicate": {
+            "type": "object",
+            "properties": {
+              "endpointId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "endpointId"
+            ],
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "health",
+          "checkedAt"
+        ],
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "Try a health URL before saving it",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "edit_health_endpoint",
+      "title": "Change a health check",
+      "description": "Use this when the person asks to change a saved check's name, URL or projects. Replaces all three together, so send the current value of anything that stays. It sends no request. Get endpointId, expectedRevision and the current projectIds from list_health_endpoints first. Returns the check with its new revision.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "endpointId": {
+            "type": "string",
+            "description": "A saved check's ID from list_health_endpoints."
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The check's current revision from list_health_endpoints. A change made since then is refused."
+          },
+          "name": {
+            "type": "string",
+            "description": "The check's name, up to 200 characters."
+          },
+          "url": {
+            "type": "string",
+            "description": "The person's own HTTPS health URL on port 443, without credentials, a query or a fragment."
+          },
+          "projectIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Every project the check belongs to, as IDs from list_projects. An empty list leaves it without a project."
+          }
+        },
+        "required": [
+          "endpointId",
+          "expectedRevision",
+          "name",
+          "url",
+          "projectIds"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "endpoint": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "projectIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "url",
+              "projectIds",
+              "revision"
+            ],
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "endpoint"
+        ],
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "Change a health check",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_health_endpoint",
+      "title": "Delete a health check",
+      "description": "Use this when the person asks to delete a saved check. It is removed from every project it belongs to, archived ones included, and is never checked again. Its projects and the results already recorded for it stay. Get endpointId and expectedRevision from list_health_endpoints first.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "endpointId": {
+            "type": "string",
+            "description": "A saved check's ID from list_health_endpoints."
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The check's current revision from list_health_endpoints. A change made since then is refused."
+          }
+        },
+        "required": [
+          "endpointId",
+          "expectedRevision"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean",
+            "const": true
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "deleted",
+          "id"
+        ],
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "Delete a health check",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "check_health_endpoint",
+      "title": "Run one health check now",
+      "description": "Use this when the person asks to run one saved check now. Sends one request to its URL, uses one of the person's checks, and records the result in their history when history is on; recorded says whether it did. A URL checked in the last 30 seconds gives that result again, with its original check time, instead of another request. slow and usualDurationMs mean the same as in get_current_health. When the person's checks are busy or rate limited, health is \"not checked (busy)\" or \"not checked (rate limited)\" with no check time; try again shortly. Get endpointId from list_health_endpoints.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "endpointId": {
+            "type": "string",
+            "description": "A saved check's ID from list_health_endpoints."
+          }
+        },
+        "required": [
+          "endpointId"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "health": {
+            "type": "string",
+            "enum": [
+              "healthy",
+              "unhealthy",
+              "unavailable",
+              "not checked (busy)",
+              "not checked (rate limited)"
+            ]
+          },
+          "checkedAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "durationMs": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "usualDurationMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "slow": {
+            "type": "boolean",
+            "const": true
+          },
+          "reused": {
+            "type": "boolean",
+            "const": true
+          },
+          "url": {
+            "type": "string"
+          },
+          "recorded": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "health",
+          "checkedAt"
+        ],
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "Run one health check now",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "check_all_health_endpoints",
+      "title": "Run every health check now",
+      "description": "Use this when the person asks to check all their services now. Sends one request to every saved check's URL, once each, uses the person's checks, and records each result in their history when history is on. Returns healthy, unhealthy or unavailable with UTC check times, under each project it belongs to; unassigned lists checks without an active project. A URL checked in the last 30 seconds gives that result again, with its original check time and reused: true, instead of another request. slow and usualDurationMs mean the same as in get_current_health. When the person's checks are busy, a check reads \"not checked (busy)\" with no check time; try again shortly. After 600 new checks within 60 seconds, a check reads \"not checked (rate limited)\"; try again in a minute.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "endpoints": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "health": {
+                        "type": "string",
+                        "enum": [
+                          "healthy",
+                          "unhealthy",
+                          "unavailable",
+                          "not checked (busy)",
+                          "not checked (rate limited)"
+                        ]
+                      },
+                      "checkedAt": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "durationMs": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "usualDurationMs": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "slow": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "reused": {
+                        "type": "boolean",
+                        "const": true
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "url",
+                      "health",
+                      "checkedAt"
+                    ],
+                    "additionalProperties": {}
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "endpoints"
+              ],
+              "additionalProperties": {}
+            }
+          },
+          "unassigned": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "health": {
+                  "type": "string",
+                  "enum": [
+                    "healthy",
+                    "unhealthy",
+                    "unavailable",
+                    "not checked (busy)",
+                    "not checked (rate limited)"
+                  ]
+                },
+                "checkedAt": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "durationMs": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "usualDurationMs": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "slow": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "reused": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "url",
+                "health",
+                "checkedAt"
+              ],
+              "additionalProperties": {}
+            }
+          }
+        },
+        "required": [
+          "projects",
+          "unassigned"
+        ],
+        "additionalProperties": {}
+      },
+      "annotations": {
+        "title": "Run every health check now",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
