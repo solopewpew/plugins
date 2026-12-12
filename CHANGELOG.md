@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Adds the review video's address to OpenAI's review information.
+
 ## 0.1.0
 
 - The SoloPewPew plugin for Claude Code and Codex, and its listings for Claude
